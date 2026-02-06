@@ -1,0 +1,86 @@
+[
+  {
+    "method": "\u539f\u59cb\u65b9\u6cd5",
+    "diagonal_mean": 0.6698564291000366,
+    "diagonal_std": 0.15877124667167664,
+    "off_diagonal_mean": 0.5465375185012817,
+    "off_diagonal_std": 0.127003476023674,
+    "difference": 0.12331891059875488,
+    "rank_accuracies": {
+      "rank_1": 0.51,
+      "rank_3": 0.65,
+      "rank_5": 0.73,
+      "rank_10": 0.81
+    }
+  },
+  {
+    "method": "\u6e29\u548c\u5bf9\u6bd4\u589e\u5f3a",
+    "diagonal_mean": 0.6719596982002258,
+    "diagonal_std": 0.15792711079120636,
+    "off_diagonal_mean": 0.5480350852012634,
+    "off_diagonal_std": 0.12678132951259613,
+    "difference": 0.1239246129989624,
+    "rank_accuracies": {
+      "rank_1": 0.53,
+      "rank_3": 0.66,
+      "rank_5": 0.73,
+      "rank_10": 0.81
+    }
+  },
+  {
+    "method": "\u6e29\u5ea6\u7f29\u653e",
+    "diagonal_mean": 0.6698563098907471,
+    "diagonal_std": 0.15877123177051544,
+    "off_diagonal_mean": 0.546537458896637,
+    "off_diagonal_std": 0.12700344622135162,
+    "difference": 0.12331885099411011,
+    "rank_accuracies": {
+      "rank_1": 0.51,
+      "rank_3": 0.65,
+      "rank_5": 0.73,
+      "rank_10": 0.81
+    }
+  },
+  {
+    "method": "\u9009\u62e9\u6027\u566a\u58f0",
+    "diagonal_mean": 0.6645064353942871,
+    "diagonal_std": 0.15762171149253845,
+    "off_diagonal_mean": 0.5421637296676636,
+    "off_diagonal_std": 0.12600266933441162,
+    "difference": 0.12234270572662354,
+    "rank_accuracies": {
+      "rank_1": 0.53,
+      "rank_3": 0.64,
+      "rank_5": 0.74,
+      "rank_10": 0.78
+    }
+  },
+  {
+    "method": "\u52a0\u6743\u7ec4\u5408",
+    "diagonal_mean": 0.6702774167060852,
+    "diagonal_std": 0.15860231220722198,
+    "off_diagonal_mean": 0.546837329864502,
+    "off_diagonal_std": 0.12695881724357605,
+    "difference": 0.12344008684158325,
+    "rank_accuracies": {
+      "rank_1": 0.51,
+      "rank_3": 0.65,
+      "rank_5": 0.73,
+      "rank_10": 0.81
+    }
+  },
+  {
+    "method": "\u8f6f\u767d\u5316",
+    "diagonal_mean": 0.4573797583580017,
+    "diagonal_std": 0.19196102023124695,
+    "off_diagonal_mean": -0.0032290653325617313,
+    "off_diagonal_std": 0.1248331367969513,
+    "difference": 0.4606088101863861,
+    "rank_accuracies": {
+      "rank_1": 0.8,
+      "rank_3": 0.91,
+      "rank_5": 0.92,
+      "rank_10": 0.94
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "diagonal_mean": 0.7088730335235596,
+  "diagonal_std": 0.15547311305999756,
+  "off_diagonal_mean": 0.5620526075363159,
+  "off_diagonal_std": 0.11670812219381332,
+  "difference": 0.14682042598724365,
+  "diagonal_min": 0.3506092429161072,
+  "diagonal_max": 0.9366451501846313
+}

@@ -1,0 +1,120 @@
+特征相似性分析详细报告
+==================================================
+
+分析日期: 2025-09-24T15:40:41
+样本数量: 100
+相似性矩阵形状: (100, 100)
+
+对角线相似度统计（匹配对）:
+  平均值: 0.518751
+  标准差: 0.043898
+  最小值: 0.418469
+  最大值: 0.613410
+
+非对角线相似度统计（非匹配对）:
+  平均值: 0.516562
+  标准差: 0.044911
+  最小值: 0.314023
+  最大值: 0.660971
+
+样本ID列表:
+    0: random1614124
+    1: random1313231
+    2: random1626015
+    3: random1549637
+    4: random1419941
+    5: random1684027
+    6: random1572250
+    7: random2137411
+    8: random2091603
+    9: random2522072
+   10: random2381529
+   11: random2542855
+   12: random2516137
+   13: random2032526
+   14: random1905433
+   15: random1872493
+   16: random463342
+   17: random1073427
+   18: random2188250
+   19: random1395820
+   20: random2525718
+   21: random1850044
+   22: random700267
+   23: random2549673
+   24: random2586767
+   25: random1810291
+   26: random2569501
+   27: random570251
+   28: random2582854
+   29: random218224
+   30: random445184
+   31: random808237
+   32: random510220
+   33: random2583428
+   34: random1759647
+   35: random1864056
+   36: random1400338
+   37: random1269497
+   38: random905725
+   39: random706607
+   40: random2530995
+   41: random1990103
+   42: random925709
+   43: random1497419
+   44: random1244125
+   45: random626056
+   46: random2490224
+   47: random815576
+   48: random1154681
+   49: random1157667
+   50: random1940247
+   51: random2569383
+   52: random687218
+   53: random1382325
+   54: random626966
+   55: random755567
+   56: random1106554
+   57: random2400518
+   58: random2131917
+   59: random1491253
+   60: random1096683
+   61: random2231111
+   62: random2570279
+   63: random1429096
+   64: random1496614
+   65: random658680
+   66: random2116148
+   67: random852918
+   68: random2536587
+   69: random2281227
+   70: random2359027
+   71: random1441676
+   72: random1604378
+   73: random1278510
+   74: random2557236
+   75: random2032690
+   76: random2566467
+   77: random2204824
+   78: random1672037
+   79: random1639629
+   80: random1761102
+   81: random628166
+   82: random2521014
+   83: random2115247
+   84: random634060
+   85: random961406
+   86: random2568728
+   87: random2381035
+   88: random1854985
+   89: random2344959
+   90: random581551
+   91: random747687
+   92: random1349987
+   93: random1994307
+   94: random2150239
+   95: random1783179
+   96: random2502838
+   97: random1161651
+   98: random820983
+   99: random1867324
