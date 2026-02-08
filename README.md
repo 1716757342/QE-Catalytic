@@ -44,7 +44,7 @@ QE-Catalytic/
 
 ### 模型与权重（Hugging Face）
 
-Due to ICML’s double-blind policy, we were unable to identify a reliable way to release our checkpoints without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.
+Due to ICML’s double-blind policy, we were unable to identify a reliable way to release our checkpoints and dataset without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.
 
 | 位置 | 说明 | Hugging Face 链接 |
 | --- | --- | --- |
@@ -53,6 +53,9 @@ Due to ICML’s double-blind policy, we were unable to identify a reliable way t
 | `pretrained_equiformer_v2/` | Equiformer-V2 预训练权重 | ------|
 | `checkpoints/` | QE-Catalytic-3B | ------ |
 | `checkpoints/` | QE-Catalytic-7B | ------ |
+| `dataset/` | OC20-340k | ------ |
+| `dataset/` | OC20-24k | ------ |
+
 
 ---
 
