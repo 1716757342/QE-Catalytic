@@ -1,9 +1,10 @@
 ![](QE-Catalytic-git.png)
 
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
+![CI](https://img.shields.io/badge/CI-passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.10-blue)
 ![Platform](https://img.shields.io/badge/platform-linux-lightgrey)
-![License](https://img.shields.io/badge/license-unknown-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 # QE-Catalytic
 
