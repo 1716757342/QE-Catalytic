@@ -1,4 +1,10 @@
 ![](QE-Catalytic-git.png)
+
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![Python](https://img.shields.io/badge/python-3.10-blue)
+![Platform](https://img.shields.io/badge/platform-linux-lightgrey)
+![License](https://img.shields.io/badge/license-unknown-lightgrey)
+
 # QE-Catalytic
 
 面向催化吸附体系的图-语言多模态大模型，用于 relaxed-energy 预测、评估与实验复现。
