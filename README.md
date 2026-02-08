@@ -18,12 +18,13 @@ A graph–language multimodal large model for catalytic adsorption systems, desi
 conda create -n qwen_cp python=3.10 -y
 conda activate qwen_cp
 pip install -r requirements.txt
-# Training
+// Training
 bash Q_fintune_turns.sh
-# Automated evaluation
+// Automated evaluation
 python CIL_final_model_evaluation_with_cell_support.py
-# Interactive evaluation
+// Interactive evaluation
 python CLI_many_turn_cell_single_adaptive.py
+```
 
 ## Directory & Resources
 ### Project Structure
@@ -36,7 +37,6 @@ QE-Catalytic/
 ├─ Q_fintune_turns.sh            # Training launch script
 ├─ CIL_final_model_evaluation_with_cell_support.py  # Automated evaluation
 └─ CLI_many_turn_cell_single_adaptive.py            # Interactive evaluation
-
 ```
 
 ### Models & Weights (Hugging Face)
@@ -67,9 +67,9 @@ pip install -r requirements.txt
 ```
 
 Once installed, you only need to run:
-
+```bash
 conda activate qwen_cp
-
+```
 ---
 
 ## Training
@@ -151,7 +151,7 @@ Purpose: command-line multi-turn interactive evaluation, suitable for quick insp
 
 ```bash
 python CLI_many_turn_cell_single_adaptive.py
-
+```
 
 Before running, confirm the following settings at the top of the script (edit inside the script):
 
@@ -170,6 +170,7 @@ Interaction workflow:
 2. The script automatically determines whether the sample contains a molecule and constructs 3D inputs
 
 3. Multi-turn dialogue begins, with model outputs streamed in real time
+
 
 Built-in commands:
 
