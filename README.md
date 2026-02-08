@@ -1,7 +1,7 @@
 # QE-Catalytic
 
 面向催化吸附体系的图-语言多模态大模型，用于 relaxed-energy 预测、评估与实验复现。
-
+![](QE.png)
 ---
 
 ## 快速开始
