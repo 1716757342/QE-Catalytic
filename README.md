@@ -36,15 +36,15 @@ QE-Catalytic/
 
 ### 模型与权重（Hugging Face）
 
-请将以下链接替换为实际 Hugging Face 地址（如已上传可直接使用）。
+Due to ICML’s double-blind policy, we were unable to identify a reliable way to release our checkpoints without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.。
 
 | 位置 | 说明 | Hugging Face 链接 |
 | --- | --- | --- |
 | `Qwen/` | Qwen2.5-VL-3B | https://huggingface.co/Qwen/Qwen2.5-3B-Instruct |
 | `Qwen/` | Qwen2.5-VL-7B | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct |
-| `pretrained_equiformer_v2/` | Equiformer-V2 预训练权重 | https://huggingface.co/your-org/equiformer-v2-pretrained |
-| `checkpoints/` | QE-Catalytic-3B | https://huggingface.co/your-org/qe-catalytic-3b |
-| `checkpoints/` | QE-Catalytic-7B | https://huggingface.co/your-org/qe-catalytic-7b |
+| `pretrained_equiformer_v2/` | Equiformer-V2 预训练权重 | ------|
+| `checkpoints/` | QE-Catalytic-3B | ------ |
+| `checkpoints/` | QE-Catalytic-7B | ------ |
 
 ---
 
