@@ -44,7 +44,7 @@ QE-Catalytic/
 
 Due to ICML’s double-blind policy, we were unable to identify a reliable way to release our checkpoints and dataset without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.
 
-| 位置 | 说明 | Hugging Face 链接 |
+| Directory | Name | Hugging Face Link |
 | --- | --- | --- |
 | `Qwen/` | Qwen2.5-VL-3B | https://huggingface.co/Qwen/Qwen2.5-3B-Instruct |
 | `Qwen/` | Qwen2.5-VL-7B | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct |
@@ -95,7 +95,7 @@ conda activate qwen_cp
 | `MASTER_ADDR` / `MASTER_PORT` | Master node configuration (default is fine for single-node) |
 
 
-### 2. Launch Training (Single Node, Multi-GPU)
+### 2. Launch Training
 
 From the repository root:
 
