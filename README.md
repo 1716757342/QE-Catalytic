@@ -42,7 +42,7 @@ QE-Catalytic/
 
 ### Models & Weights (Hugging Face)
 
-Due to ICML’s double-blind policy, we were unable to identify a reliable way to release our checkpoints and dataset without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.
+Due to EMNLP2026’s double-blind policy, we were unable to identify a reliable way to release our checkpoints and dataset without risking the disclosure of personal or identifying information. To avoid potential desk rejection of the manuscript, we therefore choose to make the checkpoints publicly available after acceptance. Thank you for your understanding.
 
 | Directory | Name | Hugging Face Link |
 | --- | --- | --- |
