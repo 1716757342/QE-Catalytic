@@ -51,7 +51,7 @@ Due to EMNLP2026’s double-blind policy, we were unable to identify a reliable 
 | `pretrained_equiformer_v2/` | Equiformer-V2 | https://huggingface.co/Yanjie-CN/Equiformer-v2|
 | `checkpoints/` | QE-Catalytic-3B | ------ |
 | `checkpoints/` | QE-Catalytic-7B | ------ |
-| `dataset/` | CatalyticMLLM-OC20 | [------ ](https://huggingface.co/datasets/Yanjie-CN/CatalyticMLLM-OC20|
+| `dataset/` | CatalyticMLLM-OC20 |https://huggingface.co/datasets/Yanjie-CN/CatalyticMLLM-OC20|
 
 
 
