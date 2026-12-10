@@ -2,11 +2,11 @@ import re
 
 
 MOLECULE_RELAXED_ENERGY_CIF_24k_design= {
-    "annotation_path": "/home/dataset-local/liyanjie/Qwen2.5-VL-main/data_many_turn/training_data_single_CIF_24k_cell_with_inverse_design_v2.json", 
+    "annotation_path": "patch to /training_data_single_CIF_24k_cell_with_inverse_design_v2.json", 
     "data_path": "", 
 }
 MOLECULE_RELAXED_ENERGY_CIF_340k_design= {
-    "annotation_path": "/home/dataset-local/liyanjie/Qwen2.5-VL-main/data_many_turn/training_data_single_CIF_340k_cell_with_inverse_design_v2.json", 
+    "annotation_path": "patch to /training_data_single_CIF_340k_cell_with_inverse_design_v2.json", 
     "data_path": "", 
 }
 
