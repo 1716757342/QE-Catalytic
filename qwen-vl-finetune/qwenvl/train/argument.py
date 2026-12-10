@@ -9,7 +9,7 @@ class ModelArguments:
     tune_mm_llm: bool = field(default=False)
     tune_mm_mlp: bool = field(default=False)
     tune_mm_vision: bool = field(default=False)
-    # LoRA parameters
+    # LoRA options
     use_lora: bool = field(
         default=False,
         metadata={"help": "Whether to use LoRA for fine-tuning."}
@@ -57,8 +57,34 @@ class TrainingArguments(transformers.TrainingArguments):
     )
     mm_projector_lr: Optional[float] = None
     vision_tower_lr: Optional[float] = None
-    # Add new fields here if needed
+    # Project-specific fields
     remove_unused_columns: bool = field(
         default=False,
         metadata={"help": "Whether to remove unused columns from the dataset. Set to False for custom data processing."},
+    )
+    # MMTG-Loss (QE-Catalytic, Sec. 3.4)
+    mmtg_mode: str = field(
+        default="mmtg",
+        metadata={"help": "mmtg: forward property-prediction turns use MMTG-Loss; "
+                          "linear: w * L_MAE + L_CE baseline; ce: autoregressive CE only (original behaviour)."},
+    )
+    mmtg_lambda: float = field(
+        default=1.0,
+        metadata={"help": "tanh gate coefficient lambda in MMTG, must be in (0, 1]."},
+    )
+    mmtg_linear_weight: float = field(
+        default=1.0,
+        metadata={"help": "Weight w of L_MAE in linear mode."},
+    )
+    mmtg_reg_loss: str = field(
+        default="mae",
+        metadata={"help": "Regression loss: mae (paper) | smooth_l1."},
+    )
+    energy_mean: float = field(
+        default=0.0,
+        metadata={"help": "Energy normalisation mean (eV); 0 computes the MAE directly in eV."},
+    )
+    energy_std: float = field(
+        default=1.0,
+        metadata={"help": "Energy normalisation standard deviation (eV); default 1."},
     )
