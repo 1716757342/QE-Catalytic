@@ -1,53 +1,84 @@
 #!/bin/bash
+# =============================================================================
+# Multi-GPU fine-tuning launcher for Qwen2.5-VL with a 3D molecular encoder,
+# with optional MMTG-Loss (QE-Catalytic, Sec. 3.4).
+#
+# Every path / address below is a generic placeholder. Override with env vars:
+#   MODEL_PATH=/path/to/checkpoint OUTPUT_DIR=./checkpoints/my_run \
+#   CUDA_VISIBLE_DEVICES=0,1,2,3 bash Q_fintune_turns.sh
+# Run from the directory that contains qwen-vl-finetune/.
+# =============================================================================
 
-### Qwen-VL training launch script (multi-GPU) ###
+# ----------------------
+# Paths and datasets
+# ----------------------
+MODEL_PATH="${MODEL_PATH:-/path/to/pretrained_checkpoint}"   # local checkpoint dir or HF model id
+OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints/qwen2.5-vl-3b-mmtg}"
+CACHE_DIR="${CACHE_DIR:-./cache}"
+DATASETS="${DATASETS:-MOLECULE_RELAXED_ENERGY_CIF_24k_design%100}"   # registered dataset name; "%100" = use 100% of it
 
-echo "========= Script check: data_flatten set to False ========="
-echo "========= GPU check: using 4 GPUs ========="
-echo "========= Text-only training ========="
+if [[ "$MODEL_PATH" == /path/to/* ]]; then
+    echo "[ERROR] Please set MODEL_PATH, e.g. MODEL_PATH=/path/to/checkpoint bash $0" >&2
+    exit 1
+fi
 
-# ======================
-# Paths and dataset configuration
-# ======================
-# Update these paths for your environment.
-MODEL_PATH="/home/dataset-local/liyanjie/Qwen2.5-VL-main/checkpoints/checkpoint-135000"
-OUTPUT_DIR="./checkpoints/Qwen-fintune-eqt-mlp-3b-CIF-340k-24k-design-V3"
-CACHE_DIR="./cache"
-DATASETS="MOLECULE_RELAXED_ENERGY_CIF_24k_design%100"
+# ----------------------
+# MMTG-Loss (QE-Catalytic, Sec. 3.4)
+# ----------------------
+# MMTG_MODE: mmtg   -> forward property-prediction turns use
+#                      L_MMTG = L_max * (2 + lambda * tanh(L_min)); all other turns use CE
+#            linear -> forward property-prediction turns use w * L_MAE + L_CE (Eq. 1 baseline / ablation)
+#            ce     -> autoregressive CE only (original behaviour)
+MMTG_MODE="${MMTG_MODE:-mmtg}"
+MMTG_LAMBDA="${MMTG_LAMBDA:-1.0}"                # tanh gate coefficient, must be in (0, 1]
+MMTG_LINEAR_WEIGHT="${MMTG_LINEAR_WEIGHT:-1.0}"  # only used in "linear" mode
+MMTG_REG_LOSS="${MMTG_REG_LOSS:-mae}"            # mae (paper) | smooth_l1
+ENERGY_MEAN="${ENERGY_MEAN:-0.0}"                # energy normalisation (eV); (0, 1) = MAE computed directly in eV
+ENERGY_STD="${ENERGY_STD:-1.0}"
 
-# ======================
-# Distributed training configuration
-# ======================
-# CUDA_VISIBLE_DEVICES limits visible GPUs; torchrun reindexes them from 0.
-export CUDA_VISIBLE_DEVICES="0,1,2,3"
-NPROC_PER_NODE=4 # Must match the number of visible GPUs
+# ----------------------
+# Distributed setup
+# ----------------------
+# Only the listed GPUs are visible; torchrun renumbers them from 0.
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1,2,3}"
+# One process per visible GPU (derived from CUDA_VISIBLE_DEVICES unless set explicitly).
+NPROC_PER_NODE="${NPROC_PER_NODE:-$(echo "$CUDA_VISIBLE_DEVICES" | tr ',' '\n' | grep -c .)}"
 
 # NCCL settings (avoid communication hangs)
-export NCCL_TIMEOUT=1800  
-export NCCL_IB_DISABLE=0
-export NCCL_SOCKET_IFNAME=eth0
+export NCCL_TIMEOUT="${NCCL_TIMEOUT:-1800}"              # seconds (30 min)
+export NCCL_IB_DISABLE="${NCCL_IB_DISABLE:-0}"
+export NCCL_SOCKET_IFNAME="${NCCL_SOCKET_IFNAME:-eth0}"  # network interface used by NCCL; adjust to your machine
 
-MASTER_ADDR="10.233.152.110"                     # Required: master node IP
-MASTER_PORT=$(shuf -i 20000-29999 -n 1)     # Random port to avoid conflicts
+MASTER_ADDR="${MASTER_ADDR:-127.0.0.1}"                    # master node address (127.0.0.1 for single-node runs)
+MASTER_PORT="${MASTER_PORT:-$(shuf -i 20000-29999 -n 1)}"  # random port to avoid collisions
 
-# ======================
+# ----------------------
 # Performance note
-# ======================
-# CUDA_LAUNCH_BLOCKING is for debugging CUDA errors and slows training.
-# Only enable when troubleshooting device-side asserts.
+# ----------------------
+# CUDA_LAUNCH_BLOCKING=1 makes CUDA calls synchronous and slows training down significantly.
+# Enable it only to debug CUDA errors such as "device-side assert triggered".
 # export CUDA_LAUNCH_BLOCKING=1
 
-torchrun --nproc_per_node=$NPROC_PER_NODE \
-         --master_addr=$MASTER_ADDR \
-         --master_port=$MASTER_PORT \
+echo "========= model:        ${MODEL_PATH}"
+echo "========= output:       ${OUTPUT_DIR}"
+echo "========= GPUs:         ${CUDA_VISIBLE_DEVICES} (${NPROC_PER_NODE} processes)"
+echo "========= loss mode:    ${MMTG_MODE} (lambda=${MMTG_LAMBDA})"
+echo "========= data_flatten: False"
+
+# ----------------------
+# Launch training
+# ----------------------
+torchrun --nproc_per_node="$NPROC_PER_NODE" \
+         --master_addr="$MASTER_ADDR" \
+         --master_port="$MASTER_PORT" \
          ./qwen-vl-finetune/qwenvl/train/train_qwen.py \
-         --model_name_or_path $MODEL_PATH \
+         --model_name_or_path "$MODEL_PATH" \
          --tune_mm_llm True \
          --tune_mm_vision True \
          --tune_mm_mlp True \
-         --dataset_use $DATASETS \
-         --output_dir $OUTPUT_DIR \
-         --cache_dir $CACHE_DIR \
+         --dataset_use "$DATASETS" \
+         --output_dir "$OUTPUT_DIR" \
+         --cache_dir "$CACHE_DIR" \
          --bf16 True \
          --per_device_train_batch_size 1 \
          --gradient_accumulation_steps 4 \
@@ -74,4 +105,10 @@ torchrun --nproc_per_node=$NPROC_PER_NODE \
          --save_total_limit 3 \
          --max_grad_norm 1.0 \
          --dataloader_num_workers 0 \
-         --deepspeed ./qwen-vl-finetune/scripts/zero2_debug.json
+         --deepspeed ./qwen-vl-finetune/scripts/zero2_debug.json \
+         --mmtg_mode "$MMTG_MODE" \
+         --mmtg_lambda "$MMTG_LAMBDA" \
+         --mmtg_linear_weight "$MMTG_LINEAR_WEIGHT" \
+         --mmtg_reg_loss "$MMTG_REG_LOSS" \
+         --energy_mean "$ENERGY_MEAN" \
+         --energy_std "$ENERGY_STD"
